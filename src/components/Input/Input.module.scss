@@ -1,0 +1,41 @@
+.inputWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  label {
+    font-size: 14px;
+    color: #333;
+  }
+
+  .inputField {
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: border-color 0.2s ease;
+
+    &:focus {
+      outline: none;
+      border-color: #0070f3;
+    }
+
+    &:hover {
+      border-color: #888;
+    }
+
+    &::placeholder {
+      color: #aaa;
+    }
+
+    &.error {
+      border-color: #e00;
+    }
+  }
+
+  .errorText {
+    font-size: 12px;
+    color: #e00;
+    margin-top: 2px;
+  }
+}
