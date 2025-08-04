@@ -4,9 +4,8 @@ import styles from './LoginPage.module.scss';
 import Button from '@/components/Button/Button';
 import Input from '@/components/Input/Input';
 import { UserData, UserResponse } from '@/interfaces/interfaces';
-import { AuthContext } from '@/utils/AuthProvider';
 import { useRouter } from 'next/navigation';
-import { useState, useContext } from 'react';
+import { useState } from 'react';
 import * as yup from 'yup';
 
 const schema = yup.object({
@@ -18,7 +17,6 @@ const schema = yup.object({
 });
 
 export default function LoginPage() {
-    const { setUser } = useContext(AuthContext);
     const router = useRouter();
     const [form, setForm] = useState({ phone: '', password: '' });
     const [errors, setErrors] = useState<{ phone?: string; password?: string }>({});
@@ -40,7 +38,6 @@ export default function LoginPage() {
             const userData = data.results[0] as UserData;
 
             localStorage.setItem("user", JSON.stringify(userData));
-            setUser(userData);
             router.push('/dashboard')    
         } catch (err) {
             if (err instanceof yup.ValidationError) {

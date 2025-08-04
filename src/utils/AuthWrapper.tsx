@@ -1,27 +1,27 @@
-"use client";
+'use client'
 
-import { useContext, useEffect, useState, ReactNode } from "react";
+import { useEffect, useState, ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { AuthContext } from "./AuthProvider";
 
 export default function AuthWrapper({ children }: { children: ReactNode }) {
-    const { user } = useContext(AuthContext);
-    const router = useRouter();
-    const [checked, setChecked] = useState(false);
+  const router = useRouter();
+  const [checked, setChecked] = useState(false);
+  const [userExists, setUserExists] = useState<boolean | null>(null);
 
-    useEffect(() => {
-        if (user === null) {
-            const userInStorage = localStorage.getItem("user");
-            if (!userInStorage) {
-                router.replace("/auth/login");
-            }
-
-        }
-        setChecked(true);
-    }, [user, router]);
-
-    if (!checked || user === null) {
-        return null;
+  useEffect(() => {
+    const userInStorage = localStorage.getItem("user");
+    if (!userInStorage) {
+      router.replace("/auth/login");
+      setUserExists(false);
+    } else {
+      setUserExists(true);
     }
-    return <>{children}</>;
+    setChecked(true);
+  }, [router]);
+
+  if (!checked || userExists === false) {
+    return null;
+  }
+
+  return <>{children}</>;
 }

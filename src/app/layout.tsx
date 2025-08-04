@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { AuthProvider } from "@/utils/AuthProvider";
 
 export const metadata: Metadata = {
   title: "Sample login project",
@@ -21,9 +20,7 @@ export default function RootLayout({
         />
       </head>
       <body style={{ fontFamily: "'Vazir', sans-serif" }}>
-        <AuthProvider>
           {children}
-        </AuthProvider>
       </body>
     </html>
   );
